@@ -35,18 +35,23 @@ namespace
         }
 
     private:
+        static ID2D1SolidColorBrush* GetWhiteBrush()
+        {
+            auto*   br = D2D::GetSharedSolidBrush();
+            br->SetColor(ColorF(ColorF::White));
+            return br;
+        }
+
         void GenerateShapeMask(HDC dc) const
         {
-            auto   target = D2D::CreateDCRenderTarget(D2D1_RENDER_TARGET_TYPE_SOFTWARE);
+            auto*   target = D2D::GetSharedDCRenderTarget();
             target->BindDC(dc, CRect({}, m_cropped.Size()));
-            ID2D1SolidColorBrushPtr   br;
-            target->CreateSolidColorBrush(ColorF(ColorF::White), &br);
 
             CRect   rc{ -m_new_layer_pos, m_crop_on_canvas.Size() };
             target->BeginDraw();
             target->Clear(ColorF(0, 0));
-            crop::MaskOverlay::FillShapeMask(target, br, rc, ToolCrop::s_crop_shape, ToolCrop::s_roundness);
-            target->EndDraw();
+            crop::MaskOverlay::FillShapeMask(target, GetWhiteBrush(), rc, ToolCrop::s_crop_shape, ToolCrop::s_roundness);
+            D2D::UpdateEndDrawResult(target->EndDraw());
         }
 
         void ApplyShapeMaskToAlpha()

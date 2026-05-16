@@ -20,12 +20,8 @@ END_MESSAGE_MAP()
 
 BOOL WndRightTabBar::ButtonPanel::OnUserToolTip(CBCGPToolbarButton* button, CString& tip) const
 {
-    if (CString s = LoadTip(button->m_nID, 0); !s.IsEmpty())
-    {
-        tip = s;
-        return TRUE;
-    }
-    return FALSE;
+    tip = LoadTip(button->m_nID, 0); ASSERT(!tip.IsEmpty());
+    return TRUE;
 }
 
 void WndRightTabBar::ButtonPanel::GetMessageString(UINT nID, CString& desp) const
@@ -43,17 +39,15 @@ void WndRightTabBar::Create(CWnd* parent)
         0); // default is CBRS_BCGP_RESIZE
 
     auto   container = DYNAMIC_DOWNCAST(CBCGPOutlookWnd, GetUnderlinedWindow());
-    container->HideSingleTab(true);
+    container->HideSingleTab();
 
     // Create first page:
     m_panel.Create(this, WS_CHILD | WS_VISIBLE | CBRS_TOP | CBRS_HIDE_INPLACE, ID_RIGHT_TAB_BAR_PANEL);
     m_panel.SetOwner(parent);
     m_panel.SetButtonFullRowWidth(CBCGPOutlookBarPane::ButtonFullRowWidth_Enabled);
-
     m_panel.LoadIcons(IDSVG_RIGHT_TAB_ICONS, BUTTON_SIZE);
 
-    //for (int idx = 0; UINT id : {ID_TAB_CROP_ROTATE, ID_TAB_TEXT, ID_TAB_ADJUST, ID_TAB_EFFECT, ID_TAB_WIDGET, ID_TAB_FRAME})
-    for (int idx = 0; UINT id : {ID_TAB_CROP_ROTATE})
+    for (int idx = 0; UINT id : {ID_TAB_CROP_ROTATE, ID_TAB_ADJUST}) // ID_TAB_TEXT, ID_TAB_EFFECT, ID_TAB_WIDGET, ID_TAB_FRAME
     {
         m_panel.AddButton(L"", id, idx++);
     }

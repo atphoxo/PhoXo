@@ -42,10 +42,10 @@ BOOL DlgResizeImage::OnInitDialog()
 {
     __super::OnInitDialog();
 
-    SendDlgItemMessage(IDC_WIDTH_INPUT, EM_SETLIMITTEXT, 6, 0);
-    SendDlgItemMessage(IDC_HEIGHT_INPUT, EM_SETLIMITTEXT, 6, 0);
-    SendDlgItemMessage(IDC_WIDTH_PERCENT, EM_SETLIMITTEXT, 4, 0);
-    SendDlgItemMessage(IDC_HEIGHT_PERCENT, EM_SETLIMITTEXT, 4, 0);
+    SendDlgItemMessage(IDC_WIDTH_INPUT, EM_SETLIMITTEXT, 6);
+    SendDlgItemMessage(IDC_HEIGHT_INPUT, EM_SETLIMITTEXT, 6);
+    SendDlgItemMessage(IDC_WIDTH_PERCENT, EM_SETLIMITTEXT, 4);
+    SendDlgItemMessage(IDC_HEIGHT_PERCENT, EM_SETLIMITTEXT, 4);
 
     LanguageTextGroup   text(L"DlgResize", L"t");
     SetWindowText(text[0]);
